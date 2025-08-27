@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: gs-application-chatbot
+
+  ai:
+    mcp:
+      client:
+        sse:
+          connections:
+            server:
+              url: ${MCP_SERVER_URL:http://localhost:8080}
+              sse-endpoint: /sse
+        toolcallback:
+          enabled: true
+    openai:
+      api-key: ${OPENAI_API_KEY:default-openai-api-key}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-3.5-turbo}
+          temperature: 0.5
+
+app:
+  cors:
+    allow-cors: ${CORS_URLS:http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:5173,http://localhost:5174,http://localhost:5175}
+
+server:
+  port: ${ENV_SERVER_PORT:8082}
